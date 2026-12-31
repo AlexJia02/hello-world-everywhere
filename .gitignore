@@ -1,0 +1,14 @@
+# Compiled binaries and object files
+*.o
+*.out
+hello-c
+hello-cpp
+hello-rust
+hello-asm
+HelloWorld.class
+
+# Common editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
