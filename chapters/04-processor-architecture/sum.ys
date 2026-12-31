@@ -1,0 +1,30 @@
+# Y86-64 teaching example: sum four 64-bit integers.
+# Use the Y86-64 tools from the official CS:APP materials.
+.pos 0
+irmovq stack, %rsp
+irmovq array, %rdi
+irmovq $4, %rsi
+call sum
+halt
+sum:
+    irmovq $0, %rax
+    andq %rsi, %rsi
+    jle done
+loop:
+    mrmovq (%rdi), %rcx
+    addq %rcx, %rax
+    irmovq $8, %r8
+    addq %r8, %rdi
+    irmovq $-1, %r8
+    addq %r8, %rsi
+    jg loop
+done:
+    ret
+.align 8
+array:
+    .quad 10
+    .quad 20
+    .quad 30
+    .quad 40
+.pos 0x200
+stack:
